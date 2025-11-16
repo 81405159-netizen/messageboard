@@ -1,0 +1,13 @@
+from django.contrib import admin
+
+# Register your models here.
+# posts/admin.py
+from django.contrib import admin
+from .models import Post
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ("id", "title", "created")
+    search_fields = ("title",)
+
+
